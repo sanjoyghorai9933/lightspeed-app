@@ -287,3 +287,18 @@
   .ls-navbar .container { min-height:70px !important; padding:0 18px !important; }
   .ls-navbar .navbar-brand img { height:56px !important; }
 }
+
+/* Performance and small-screen stability improvements */
+img {
+  max-width: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
