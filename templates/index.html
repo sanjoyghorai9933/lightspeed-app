@@ -1,5 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Home{% endblock %}
+{% block extra_css %}
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/optimized/banner2.webp') }}" fetchpriority="high">
+{% endblock %}
 
 {% block content %}
 
@@ -15,7 +18,7 @@
     <div class="carousel-inner">
       <article class="carousel-item active">
         <div class="ls-hero-slide-bg">
-          <img src="{{ url_for('static', filename='images/optimized/banner2.webp') }}" alt="Leadership team in a strategy session" width="1600" height="900" loading="eager" fetchpriority="high" decoding="async">
+          <img src="{{ url_for('static', filename='images/optimized/banner2.webp') }}" alt="Leadership team in a strategy session" width="3840" height="2160" sizes="100vw" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <div class="ls-hero-layer"></div>
         <div class="ls-particles"></div>
@@ -116,7 +119,7 @@
 <!-- Simple Truth Below Banner -->
 <section class="ls-truth-compact-section">
   <div class="ls-truth-compact-image">
-    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Lightseed calm transformation visual">
+    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Lightseed calm transformation visual" width="256" height="256" decoding="async">
   </div>
   <div class="container position-relative">
     <div class="row align-items-center g-5">
@@ -156,7 +159,7 @@
     <div class="ls-home-card-grid" data-stagger="110">
       <a href="/training" class="ls-home-image-card">
         <div class="ls-home-card-media">
-          <img src="{{ url_for('static', filename='images/optimized/leadership-labs.webp') }}" alt="Leadership development workshop" loading="lazy">
+          <img src="{{ url_for('static', filename='images/optimized/leadership-labs.webp') }}" alt="Leadership development workshop" width="2400" height="1350" loading="lazy" decoding="async">
         </div>
         <div class="ls-home-card-body">
           <h3>Leadership Labs</h3>
@@ -167,7 +170,7 @@
 
       <a href="/shuddhi" class="ls-home-image-card">
         <div class="ls-home-card-media">
-          <img src="{{ url_for('static', filename='images/Safe-Institutions.jpg') }}" alt="Institutional safety and compliance meeting" loading="lazy">
+          <img src="{{ url_for('static', filename='images/Safe-Institutions.jpg') }}" alt="Institutional safety and compliance meeting" width="3264" height="1836" loading="lazy" decoding="async">
         </div>
         <div class="ls-home-card-body">
           <h3>Safe Institutions</h3>
@@ -178,7 +181,7 @@
 
       <a href="/nischint" class="ls-home-image-card">
         <div class="ls-home-card-media">
-          <img class="ls-home-card-img-education" src="{{ url_for('static', filename='images/optimized/learners.webp') }}" alt="Nischint employability framework for university and college students" loading="lazy">
+          <img class="ls-home-card-img-education" src="{{ url_for('static', filename='images/optimized/learners.webp') }}" alt="Nischint employability framework for university and college students" width="4624" height="2604" loading="lazy" decoding="async">
         </div>
         <div class="ls-home-card-body">
           <span class="ls-law-badge" style="margin-bottom:0.6rem;">Flagship Program</span>
@@ -190,7 +193,7 @@
 
       <a href="/healing" class="ls-home-image-card">
         <div class="ls-home-card-media">
-          <img src="{{ url_for('static', filename='images/wellbing.jpeg') }}" alt="Wellbeing and mindfulness practice" loading="lazy">
+          <img src="{{ url_for('static', filename='images/wellbing.jpeg') }}" alt="Wellbeing and mindfulness practice" width="1156" height="452" loading="lazy" decoding="async">
         </div>
         <div class="ls-home-card-body">
           <h3>Wellbeing Spaces</h3>
@@ -319,7 +322,7 @@
   <div class="container">
     <div class="ls-feature-card-row">
       <div class="ls-feature-image-card team" data-anim="scale-in">
-        <img src="{{ url_for('static', filename='images/optimized/teams.webp') }}" alt="Founder-led practice">
+        <img src="{{ url_for('static', filename='images/optimized/teams.webp') }}" alt="Founder-led practice" width="1920" height="1080" loading="lazy" decoding="async">
       </div>
       <div class="ls-feature-copy-card" data-anim="fade-left" data-delay="150">
         <span class="section-eyebrow">Founder-Led Practice</span>
