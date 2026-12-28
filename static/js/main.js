@@ -89,16 +89,21 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // ── PARALLAX ─────────────────────────────────────────
+  const parallaxElements = Array.from(document.querySelectorAll('[data-parallax]'));
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function updateParallax() {
-    document.querySelectorAll('[data-parallax]').forEach(el => {
-      const rect   = el.getBoundingClientRect();
+    if (!canHover || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    parallaxElements.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       const center = rect.top + rect.height / 2 - window.innerHeight / 2;
-      const speed  = parseFloat(el.dataset.parallax) || 0.15;
-      el.style.transform = `translateY(${center * speed}px)`;
+      const speed = parseFloat(el.dataset.parallax) || 0.15;
+      el.style.transform = `translate3d(0, ${center * speed}px, 0)`;
     });
   }
 
   // ── CARD TILT ─────────────────────────────────────────
+  if (canHover && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.querySelectorAll('.ls-hero-card, .ls-pillar').forEach(card => {
     card.addEventListener('mousemove', e => {
       const r = card.getBoundingClientRect();
@@ -112,6 +117,7 @@ document.addEventListener('DOMContentLoaded', function () {
       setTimeout(() => { card.style.transition = ''; }, 600);
     });
   });
+  }
 
   // ── PARTICLES ────────────────────────────────────────
   document.querySelectorAll('.ls-particles').forEach(container => {
